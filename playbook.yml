@@ -1,0 +1,16 @@
+---
+- name: Configure Web Servers
+  hosts: webservers
+  become: yes
+
+  roles:
+    - common
+    - flask
+    - mysql
+
+- name: Configure Load Balancer
+  hosts: loadbalancer
+  become: yes
+
+  roles:
+    - loadbalancer
